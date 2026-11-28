@@ -1,0 +1,68 @@
+.renewal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.renewal-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+
+.renewal-critical, .renewal-overdue { border-left-color: var(--accent); }
+.renewal-warning { border-left-color: #ff9e44; }
+.renewal-safe { border-left-color: #4caf64; }
+
+.renewal-marker { display: none; }
+
+.renewal-body { flex: 1; min-width: 0; }
+
+.renewal-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.renewal-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.renewal-meta {
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.renewal-days {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.renewal-days-count {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.renewal-critical .renewal-days-count,
+.renewal-overdue .renewal-days-count { color: var(--accent); }
+
+.renewal-days-label {
+  margin: 0.15rem 0 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}

@@ -1,0 +1,182 @@
+.hero-banner {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  background-image: url('/banner.svg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 8, 8, 0.15) 0%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+.hero-banner-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  width: 100%;
+}
+
+.hero-banner-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hero-title { line-height: 1.15; }
+
+.hero-cta-row {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+  flex-wrap: wrap;
+}
+
+/* ---- holographic core visual: a suspended, rotating asset field ---- */
+.hero-core {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-core-orb {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--aurora-gradient);
+  background-size: 220% auto;
+  animation: auroraShift 7s ease infinite;
+  box-shadow: 0 0 60px var(--accent-glow), inset 0 0 24px rgba(255, 255, 255, 0.35);
+}
+
+.hero-core-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+}
+.hero-core-ring-1 { inset: 20px; animation: coreSpin 22s linear infinite; }
+.hero-core-ring-2 { inset: 0; border-style: dashed; opacity: 0.5; animation: coreSpin 34s linear infinite reverse; }
+
+@keyframes coreSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.hero-core-tag {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)));
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  color: var(--text-primary);
+  background: var(--surface-glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  animation: tagFloat 5s ease-in-out infinite;
+}
+.hero-core-tag:nth-of-type(2) { animation-delay: -1.6s; }
+.hero-core-tag:nth-of-type(3) { animation-delay: -3.2s; }
+
+@keyframes tagFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-core-orb, .hero-core-ring-1, .hero-core-ring-2, .hero-core-tag { animation: none; }
+}
+
+@media (max-width: 860px) {
+  .hero-banner-split { flex-direction: column; align-items: flex-start; }
+  .hero-core { margin: 0 auto; }
+}
+
+/* Extra layer of large 3D floating shapes riding above the hero art,
+   plus a diagonal light sweep that drifts across the banner. */
+.hero-orbit {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1200px;
+  pointer-events: none;
+}
+
+.hero-orbit-ring {
+  width: 220px;
+  height: 220px;
+  top: -6%;
+  right: 6%;
+  opacity: 0.28;
+  animation-duration: 26s;
+}
+
+.hero-orbit-diamond {
+  width: 90px;
+  height: 90px;
+  bottom: 10%;
+  left: 8%;
+  opacity: 0.3;
+  animation-duration: 20s;
+}
+
+.hero-orbit-hex {
+  width: 130px;
+  height: 130px;
+  top: 30%;
+  left: 60%;
+  opacity: 0.22;
+  animation-duration: 24s;
+  animation-delay: -8s;
+}
+
+.hero-sweep {
+  position: absolute;
+  top: -20%;
+  left: -30%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    var(--accent-glow) 45%,
+    transparent 100%
+  );
+  transform: rotate(-12deg);
+  mix-blend-mode: screen;
+  animation: heroSweep 9s ease-in-out infinite;
+}
+
+@keyframes heroSweep {
+  0%, 100% { transform: translateX(0) rotate(-12deg); opacity: 0.5; }
+  50%      { transform: translateX(260%) rotate(-12deg); opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sweep { animation: none; opacity: 0.4; }
+}
+
+@media (max-width: 640px) {
+  .hero-banner { min-height: 320px; }
+  .hero-orbit-ring { width: 140px; height: 140px; }
+  .hero-orbit-hex { width: 90px; height: 90px; }
+}

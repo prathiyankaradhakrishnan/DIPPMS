@@ -1,0 +1,60 @@
+<svg width="1600" height="280" viewBox="0 0 1600 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a0a0a"/>
+      <stop offset="55%" stop-color="#3a0f10"/>
+      <stop offset="100%" stop-color="#0d0808"/>
+    </linearGradient>
+    <radialGradient id="pglow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5a3c" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ff5a3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pdoc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a1210"/>
+      <stop offset="100%" stop-color="#190c0b"/>
+    </linearGradient>
+    <linearGradient id="pmetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb08a"/>
+      <stop offset="50%" stop-color="#ff7a45"/>
+      <stop offset="100%" stop-color="#c81e3a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="280" fill="url(#pbg)"/>
+  <circle cx="1300" cy="60" r="260" fill="url(#pglow1)"/>
+
+  <g opacity="0.12" stroke="#ff9a75" stroke-width="1">
+    <path d="M 1000 0 V 280 M 1100 0 V 280 M 1200 0 V 280 M 1300 0 V 280 M 1400 0 V 280 M 1500 0 V 280" />
+    <path d="M 950 40 H 1600 M 950 120 H 1600 M 950 200 H 1600" />
+  </g>
+
+  <!-- stacked document icons representing a portfolio of filings -->
+  <g transform="translate(1080,40) rotate(-8)">
+    <rect width="150" height="190" rx="8" fill="url(#pdoc)" stroke="#ff7a45" stroke-opacity="0.3"/>
+    <g stroke="#ff9a75" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round">
+      <line x1="18" y1="60" x2="130" y2="60"/>
+      <line x1="18" y1="80" x2="130" y2="80"/>
+      <line x1="18" y1="100" x2="95" y2="100"/>
+    </g>
+  </g>
+  <g transform="translate(1210,70) rotate(6)">
+    <rect width="150" height="190" rx="8" fill="url(#pdoc)" stroke="#ff7a45" stroke-opacity="0.3"/>
+    <text x="75" y="90" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700" fill="#ffb08a" fill-opacity="0.5">TM</text>
+    <g stroke="#ff9a75" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round">
+      <line x1="18" y1="120" x2="130" y2="120"/>
+      <line x1="18" y1="140" x2="110" y2="140"/>
+    </g>
+  </g>
+
+  <!-- seal -->
+  <g transform="translate(1420,150)">
+    <circle r="58" fill="none" stroke="url(#pmetal)" stroke-width="4" opacity="0.9"/>
+    <circle r="44" fill="#170e0e" stroke="url(#pmetal)" stroke-width="1.5" opacity="0.9"/>
+    <path d="M -14 2 L -4 12 L 16 -12" fill="none" stroke="url(#pmetal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g font-family="Space Grotesk, sans-serif" fill="#ff9a75" opacity="0.28">
+    <text x="1000" y="230" font-size="26" font-weight="700">©</text>
+    <text x="1520" y="60" font-size="22" font-weight="700">&#174;</text>
+  </g>
+</svg>

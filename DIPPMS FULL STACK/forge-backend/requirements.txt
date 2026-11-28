@@ -1,0 +1,10 @@
+Django>=5.0,<6.0
+djangorestframework>=3.15,<4.0
+djangorestframework-simplejwt>=5.3,<6.0
+django-cors-headers>=4.3,<5.0
+gunicorn>=22.0,<23.0
+cryptography>=42.0,<43.0
+openpyxl>=3.1,<4.0
+# Used by api/verification.py to read text out of uploaded .docx filings
+# for the AI Document Verification Assistant.
+python-docx>=1.1,<2.0

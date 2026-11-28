@@ -1,0 +1,23 @@
+.legal-doc {
+  margin-top: 2rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  padding: 2rem 2.25rem;
+  border-radius: var(--radius-lg);
+}
+
+.legal-doc h3 {
+  color: var(--text-primary);
+  font-size: 1rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.legal-doc h3:first-child { margin-top: 0; }
+
+.legal-doc h3 span {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--aurora-cyan);
+}

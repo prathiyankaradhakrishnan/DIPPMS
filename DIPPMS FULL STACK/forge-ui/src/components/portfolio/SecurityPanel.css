@@ -1,0 +1,86 @@
+.security-panel { margin-top: 0.5rem; }
+
+.security-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.security-alert {
+  background: rgba(200, 30, 58, 0.18);
+  color: var(--accent);
+}
+
+.security-status-pill {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: var(--accent-glow);
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+
+.security-panel-copy {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0.85rem 0 1rem;
+  max-width: 60ch;
+  position: relative;
+}
+
+.security-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  position: relative;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.security-log-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.security-log-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 0.35rem;
+  flex-shrink: 0;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+.security-log-denied .security-log-dot { background: #ff2d2d; box-shadow: 0 0 10px rgba(255,45,45,0.5); }
+.security-log-token_issued .security-log-dot { background: var(--text-muted); box-shadow: none; }
+
+.security-log-title { margin: 0; font-size: 0.88rem; font-weight: 600; }
+.security-log-meta { margin: 0.15rem 0 0; font-size: 0.75rem; color: var(--text-muted); }
+
+.security-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.skeleton-line {
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-raised) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

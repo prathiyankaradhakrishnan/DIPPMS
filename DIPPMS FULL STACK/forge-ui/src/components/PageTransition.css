@@ -1,0 +1,13 @@
+.page-transition {
+  animation: pageMorph .55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageMorph {
+  0%   { opacity: 0; transform: scale(.98) translateY(14px); filter: blur(8px); }
+  60%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition { animation: none; }
+}

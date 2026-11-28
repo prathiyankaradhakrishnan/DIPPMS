@@ -1,0 +1,130 @@
+/* Fixed, full-viewport ambient scene sitting behind every page.
+   Pure CSS 3D (perspective + transform3d) — no canvas/WebGL dependency. */
+
+.forge-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--bg);
+  transition: background-color 0.3s ease;
+}
+
+.forge-bg-scene {
+  position: absolute;
+  inset: -12%;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  --mx: 0;
+  --my: 0;
+  transform: translate3d(calc(var(--mx) * 22px), calc(var(--my) * 16px), 0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forge-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 12%, var(--accent-glow), transparent 42%),
+    radial-gradient(circle at 84% 74%, var(--accent-glow), transparent 46%),
+    radial-gradient(circle at 66% 18%, color-mix(in srgb, var(--aurora-violet) 30%, transparent), transparent 40%),
+    radial-gradient(circle at 12% 82%, color-mix(in srgb, var(--aurora-cyan) 24%, transparent), transparent 44%),
+    radial-gradient(circle at 50% 45%, var(--ember) 0%, transparent 2%);
+  opacity: 0.9;
+  filter: blur(20px);
+}
+
+/* ---- moving molten banners (heat-shimmer light bands drifting across) ---- */
+.forge-banner {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 160px;
+  background: repeating-linear-gradient(
+    100deg,
+    transparent 0 40px,
+    var(--accent-glow) 40px 42px,
+    transparent 42px 92px,
+    var(--ember) 92px 94px,
+    transparent 94px 168px
+  );
+  background-size: 200% 100%;
+  opacity: 0.32;
+  mix-blend-mode: screen;
+  filter: blur(1px);
+  will-change: background-position;
+}
+
+.forge-banner-a {
+  top: 10%;
+  transform: rotate(-7deg);
+  animation: bannerDriftA 32s linear infinite;
+}
+
+.forge-banner-b {
+  top: 60%;
+  height: 110px;
+  opacity: 0.2;
+  transform: rotate(5deg);
+  animation: bannerDriftB 40s linear infinite;
+}
+
+@keyframes bannerDriftA {
+  from { background-position: 0% 0; }
+  to   { background-position: 200% 0; }
+}
+@keyframes bannerDriftB {
+  from { background-position: 200% 0; }
+  to   { background-position: 0% 0; }
+}
+
+/* ---- floating 3D shards ---- */
+.forge-shard {
+  position: absolute;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation-name: floatShard;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.forge-shard-diamond {
+  background: linear-gradient(135deg, var(--accent), var(--ember));
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  opacity: 0.16;
+  box-shadow: 0 0 44px var(--accent-glow);
+}
+
+.forge-shard-hex {
+  background: linear-gradient(160deg, var(--ember), var(--accent-strong));
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%);
+  opacity: 0.13;
+  box-shadow: 0 0 38px var(--accent-glow);
+}
+
+.forge-shard-ring {
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: transparent;
+  opacity: 0.15;
+  box-shadow: 0 0 54px var(--accent-glow);
+}
+
+@keyframes floatShard {
+  0%   { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  25%  { transform: translate3d(20px, -28px, 46px) rotateX(65deg) rotateY(45deg) rotateZ(18deg); }
+  50%  { transform: translate3d(-16px, 20px, -34px) rotateX(-40deg) rotateY(130deg) rotateZ(-14deg); }
+  75%  { transform: translate3d(24px, 14px, 22px) rotateX(35deg) rotateY(230deg) rotateZ(28deg); }
+  100% { transform: translate3d(0, 0, 0) rotateX(360deg) rotateY(360deg) rotateZ(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forge-bg-scene { transform: none !important; }
+  .forge-banner,
+  .forge-shard { animation: none !important; }
+}
+
+@media (max-width: 640px) {
+  .forge-bg-scene { inset: -22%; }
+  .forge-banner { height: 90px; }
+}

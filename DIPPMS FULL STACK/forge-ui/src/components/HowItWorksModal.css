@@ -1,0 +1,160 @@
+.hiw-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 6, 10, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1.25rem;
+}
+
+.hiw-modal {
+  width: 100%;
+  max-width: 640px;
+  padding: 1.5rem 1.75rem 1.75rem;
+  position: relative;
+}
+
+.hiw-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.3rem;
+  line-height: 1;
+}
+.hiw-close:hover { color: var(--accent); }
+
+.hiw-progress-row {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.25rem 0 1.5rem;
+}
+
+.hiw-progress-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+
+.hiw-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--aurora-gradient);
+  border-radius: 4px;
+}
+
+.hiw-progress-fill.is-complete { width: 100%; }
+.hiw-progress-fill.is-active {
+  animation: hiwFill 5s linear forwards;
+}
+
+@keyframes hiwFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.hiw-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  min-height: 260px;
+}
+
+.hiw-visual-wrap {
+  width: 100%;
+  max-width: 260px;
+}
+
+.hiw-visual {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hiw-title {
+  font-size: 1.4rem;
+  margin: 0.6rem 0 0.6rem;
+}
+
+.hiw-body-text {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 440px;
+}
+
+.hiw-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.hiw-play-btn { min-width: 96px; }
+
+/* ---------- slide illustrations ---------- */
+.hiw-v-surface { fill: var(--surface-raised); stroke: var(--border); }
+.hiw-v-line { fill: var(--border); }
+.hiw-v-alert { fill: var(--accent); }
+.hiw-v-alert-text { fill: #fff; font-size: 12px; font-family: var(--font-display); font-weight: 700; }
+
+.hiw-v-card {
+  fill: var(--surface-raised);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  animation: hiwPop 0.5s var(--ease-morph) both;
+}
+
+.hiw-v-ring { fill: none; stroke: var(--border); stroke-width: 2; stroke-dasharray: 6 4; animation: hiwSpin 12s linear infinite; transform-origin: 100px 70px; }
+.hiw-v-core { fill: var(--accent); }
+.hiw-v-node { fill: var(--aurora-violet); animation: hiwPop 0.4s var(--ease-morph) both; }
+
+.hiw-v-stat { fill: var(--surface); stroke: var(--aurora-cyan); stroke-width: 1.5; animation: hiwPop 0.4s var(--ease-morph) both; }
+
+.hiw-v-avatar { fill: var(--aurora-violet); opacity: 0.85; animation: hiwPop 0.4s var(--ease-morph) both; }
+.hiw-v-bell { fill: var(--accent); animation: hiwRing 1.4s ease-in-out infinite; }
+
+@keyframes hiwPop {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes hiwSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes hiwSlide {
+  from { cx: 122; }
+  to   { cx: 138; }
+}
+@keyframes hiwRing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(12deg); }
+  75% { transform: rotate(-12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hiw-progress-fill.is-active { animation: none; width: 40%; }
+  .hiw-v-card, .hiw-v-node, .hiw-v-stat, .hiw-v-avatar { animation: none; opacity: 1; transform: none; }
+  .hiw-v-ring, .hiw-v-toggle-knob, .hiw-v-bell { animation: none; }
+}
+
+@media (max-width: 480px) {
+  .hiw-controls { flex-wrap: wrap; }
+  .hiw-controls .btn { flex: 1; min-width: 90px; }
+}
